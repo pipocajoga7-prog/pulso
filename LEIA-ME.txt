@@ -1,0 +1,29 @@
+PULSO 2.1.0 - auto clicker e gravador de macros para Windows
+=============================================================
+
+COMO USAR
+1. Abra o Pulso.exe (não precisa instalar).
+2. Ajuste a velocidade.
+3. Vá para o app ou jogo e aperte F6. Aperte de novo para parar.
+
+ATALHOS (dá para trocar em Ajustes)
+F6  liga / desliga
+F7  captura a posição do mouse (ponto fixo ou sequência)
+F8  grava / para de gravar uma macro
+
+AVISO DO WINDOWS
+Se aparecer "O Windows protegeu o computador", clique em
+"Mais informações" e depois em "Executar assim mesmo".
+É o aviso padrão para programas novos sem assinatura digital.
+
+NÃO CLICA EM UM APP?
+Se o app foi aberto como administrador, use
+Ajustes > Reiniciar como administrador.
+
+PRIVACIDADE
+O Pulso não acessa a internet e não coleta dados.
+Configurações, perfis e macros ficam em %APPDATA%\Pulso.
+
+Use com responsabilidade: alguns jogos e sites proíbem macros.
+
+Site: https://pipocajoga7-prog.github.io/pulso/

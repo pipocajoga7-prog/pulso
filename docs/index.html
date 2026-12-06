@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulso: auto clicker e gravador de macros grátis para Windows</title>
+<meta name="description" content="Pulso é um auto clicker grátis para Windows que clica só no app que você escolher, grava macros, troca de perfil sozinho e mostra o CPS ao vivo. Sem instalar.">
+<meta property="og:title" content="Pulso: o auto clicker que entende o que você está fazendo">
+<meta property="og:description" content="Grátis para Windows. Clica no app certo, grava macros e troca de perfil sozinho.">
+<meta property="og:image" content="img/og-image.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/pulso.ico">
+<style>
+  :root {
+    --bg: #0b0b12; --card: #14141c; --line: #23232f; --text: #f2f2f7; --sub: #9a9ab2;
+    --violet: #7c5cff; --cyan: #22d3ee; --grad: linear-gradient(120deg, #7c5cff, #4f7cff 50%, #22d3ee);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--text); line-height: 1.6;
+    font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background-image: radial-gradient(900px 500px at 10% -5%, rgba(124, 92, 255, .22), transparent 60%),
+                      radial-gradient(800px 600px at 100% 30%, rgba(34, 211, 238, .10), transparent 60%);
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px); background: rgba(11, 11, 18, .72); border-bottom: 1px solid rgba(255,255,255,.05); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; }
+  .brand img { width: 30px; height: 30px; }
+  nav .links { display: flex; gap: 26px; align-items: center; color: var(--sub); font-size: 15px; }
+  nav .links a:hover { color: var(--text); }
+
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 12px; font-weight: 600; font-size: 16px; transition: transform .15s, opacity .15s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--grad); color: #fff; box-shadow: 0 10px 30px rgba(124, 92, 255, .35); }
+  .btn-ghost { background: #1c1c27; border: 1px solid var(--line); }
+  .btn-small { padding: 8px 14px; font-size: 14px; border-radius: 10px; }
+  .btn svg { width: 18px; height: 18px; }
+
+  header.hero { padding: 80px 0 40px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+  .pill { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 999px; background: #181824; border: 1px solid var(--line); color: var(--sub); font-size: 13px; margin-bottom: 22px; }
+  .pill b { color: var(--cyan); font-weight: 600; }
+  h1 { font-size: clamp(38px, 5vw, 60px); line-height: 1.08; letter-spacing: -.02em; margin-bottom: 20px; }
+  .lead { font-size: 19px; color: #c9c9d8; max-width: 540px; margin-bottom: 30px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .meta { color: var(--sub); font-size: 14px; }
+  .shots { position: relative; height: 560px; }
+  .shots img { position: absolute; width: 330px; border-radius: 22px; }
+  .shots .back { right: 170px; top: 40px; opacity: .92; transform: rotate(-4deg); }
+  .shots .front { right: 0; top: 0; filter: drop-shadow(0 30px 60px rgba(0,0,0,.55)); }
+
+  section { padding: 70px 0; }
+  .eyebrow { color: var(--cyan); font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px; }
+  h2 { font-size: clamp(30px, 3.6vw, 42px); line-height: 1.15; letter-spacing: -.01em; margin-bottom: 14px; }
+  .section-lead { color: var(--sub); font-size: 18px; max-width: 640px; margin-bottom: 40px; }
+
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .card .ic { width: 42px; height: 42px; border-radius: 12px; background: var(--grad); display: grid; place-items: center; margin-bottom: 14px; }
+  .card .ic svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { font-size: 17px; margin-bottom: 6px; }
+  .card p { color: var(--sub); font-size: 15px; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+  .split img { width: 100%; max-width: 420px; justify-self: center; filter: drop-shadow(0 30px 60px rgba(0,0,0,.5)); border-radius: 22px; }
+  .checks { list-style: none; display: grid; gap: 12px; }
+  .checks li { display: flex; gap: 12px; color: #d6d6e4; font-size: 17px; }
+  .checks li::before { content: ""; flex: 0 0 22px; height: 22px; margin-top: 3px; border-radius: 50%;
+    background: var(--grad) center/14px no-repeat;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E"), var(--grad); }
+
+  .wide-shot { width: 100%; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--grad); font-weight: 700; margin-bottom: 14px; }
+  .step h3 { font-size: 18px; margin-bottom: 6px; }
+  .step p { color: var(--sub); }
+  kbd { background: #23232f; border: 1px solid #34344a; border-bottom-width: 3px; border-radius: 6px; padding: 1px 8px; font-family: inherit; font-size: .9em; color: var(--text); }
+
+  .faq { display: grid; gap: 12px; max-width: 820px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::after { content: "+"; color: var(--cyan); font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--sub); margin-top: 10px; }
+
+  .final { text-align: center; padding: 90px 0; }
+  .final h2 { margin-bottom: 26px; }
+  footer { border-top: 1px solid rgba(255,255,255,.06); padding: 30px 0; color: var(--sub); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  footer a:hover { color: var(--text); }
+
+  @media (max-width: 920px) {
+    .hero .wrap, .split { grid-template-columns: 1fr; }
+    .shots { height: 470px; }
+    .shots img { width: 280px; }
+    .shots .back { right: auto; left: 0; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: 1fr; }
+    nav .links a.hide-sm { display: none; }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    .shots .back { display: none; }
+    .shots .front { position: relative; width: 100%; max-width: 340px; display: block; margin: 0 auto; }
+    .shots { height: auto; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/logo.png" alt="">Pulso</a>
+    <div class="links">
+      <a class="hide-sm" href="#recursos">Recursos</a>
+      <a class="hide-sm" href="#macros">Macros</a>
+      <a class="hide-sm" href="#duvidas">Dúvidas</a>
+      <a class="btn btn-primary btn-small" href="https://github.com/pipocajoga7-prog/pulso/releases/latest/download/Pulso.exe">Baixar</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill"><b>Novo</b> Versão 2.1 com gravador de macros</span>
+      <h1>O auto clicker que entende <span class="grad-text">o que você está fazendo.</span></h1>
+      <p class="lead">Grátis para Windows. Clica só no app que você escolher, grava macros, troca de perfil sozinho e mostra o CPS ao vivo.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/pipocajoga7-prog/pulso/releases/latest/download/Pulso.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+          Baixar para Windows
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/pipocajoga7-prog/pulso">Ver no GitHub</a>
+      </div>
+      <p class="meta">Versão 2.1.0 · menos de 1 MB · Windows 10 e 11 · não precisa instalar</p>
+    </div>
+    <div class="shots">
+      <img class="back" src="img/win-light-running.png" alt="Pulso no tema claro">
+      <img class="front" src="img/win-dark-running.png" alt="Pulso clicando, com CPS ao vivo">
+    </div>
+  </div>
+</header>
+
+<section id="recursos">
+  <div class="wrap">
+    <p class="eyebrow">Recursos</p>
+    <h2>Tudo o que um auto clicker faz.<br><span class="grad-text">E o que nenhum outro faz.</span></h2>
+    <p class="section-lead">Os auto clickers comuns clicam e só. O Pulso sabe onde está clicando, para quando precisa e se adapta a cada app.</p>
+    <div class="grid">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div><h3>App alvo</h3><p>Escolha o app e o Pulso só clica nele. Trocou de janela? Pausa sozinho e volta quando você voltar.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg></div><h3>Gravador de macros</h3><p>Aperte <kbd>F8</kbd>, faça o que quiser repetir e aperte de novo. Cliques, teclas e tempos exatos.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h16M4 17h7"/><path d="M17 4l3 3-3 3"/></svg></div><h3>Perfis inteligentes</h3><p>Salve configurações por jogo ou app. Abriu o app? O perfil certo liga sozinho.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 8-9"/></svg></div><h3>CPS ao vivo</h3><p>Gráfico em tempo real com os cliques por segundo de verdade, não só o número que você digitou.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="9" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="M8.3 7.6l7.4 1M16.5 11l-4.8 5"/></svg></div><h3>Sequência com marcadores</h3><p>Monte uma rota de cliques com <kbd>F7</kbd> e veja os pontos numerados na tela.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="7"/><path d="M12 7v4"/></svg></div><h3>Mouse ou teclado</h3><p>Botão esquerdo, direito, meio ou qualquer tecla. Simples, duplo ou mantendo pressionado.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>Parada de segurança</h3><p>Mexeu o mouse, ele para na hora. Também dá para parar após X cliques ou X segundos.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="5" rx="2.5"/><circle cx="7.5" cy="7.5" r="1" fill="#fff"/></svg></div><h3>Mini painel</h3><p>Um painel discreto no topo da tela mostra status e CPS enquanto você joga.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="macros">
+  <div class="wrap split">
+    <img src="img/win-dark-macros.png" alt="Aba de macros do Pulso">
+    <div>
+      <p class="eyebrow">Macros</p>
+      <h2>Grave uma vez.<br><span class="grad-text">Repita para sempre.</span></h2>
+      <p class="section-lead">Sem programar nada: você mostra o que fazer e o Pulso repete igualzinho.</p>
+      <ul class="checks">
+        <li>Grava cliques, teclas, rodinha e movimentos do mouse</li>
+        <li>Toca em 0,5×, 1×, 2× ou 4× de velocidade</li>
+        <li>Repete em loop ou quantas vezes você mandar</li>
+        <li>Pausa sozinho se você sair do app alvo</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Em ação</p>
+    <h2>Você vê exatamente onde ele vai clicar.</h2>
+    <p class="section-lead">Os marcadores ficam por cima de tudo sem atrapalhar os cliques, e o ponto atual acende.</p>
+    <img class="wide-shot" src="img/promo-3-acao.png" alt="Pulso clicando em uma sequência de pontos, com marcadores na tela e mini painel">
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Como usar</p>
+    <h2>Pronto em 10 segundos.</h2>
+    <div class="steps">
+      <div class="step"><h3>Baixe e abra</h3><p>É um arquivo só, sem instalação. Funciona no Windows 10 e 11.</p></div>
+      <div class="step"><h3>Ajuste a velocidade</h3><p>Arraste até o CPS que você quer, ou digite o intervalo exato em milissegundos.</p></div>
+      <div class="step"><h3>Aperte <kbd>F6</kbd></h3><p>Em qualquer app ou jogo. Aperte de novo para parar. Dá para trocar o atalho.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="duvidas">
+  <div class="wrap">
+    <p class="eyebrow">Dúvidas</p>
+    <h2>Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary>O Pulso é grátis?</summary><p>Sim, 100% grátis, sem anúncios e sem coletar seus dados.</p></details>
+      <details><summary>Apareceu “O Windows protegeu o computador”. É vírus?</summary><p>Não. Esse aviso aparece para programas novos que ainda não têm assinatura digital ou muitos downloads. Clique em <b>Mais informações → Executar assim mesmo</b>. O Pulso não instala nada, não acessa a internet e não lê seus arquivos.</p></details>
+      <details><summary>Funciona em jogos?</summary><p>Funciona na maioria dos jogos e apps, porque simula o mouse e o teclado do próprio Windows. Mas cada jogo tem suas regras: alguns proíbem macros ou farm automático. Confira antes de usar e use com responsabilidade.</p></details>
+      <details><summary>Não está clicando em um app específico.</summary><p>Se o app foi aberto como administrador, o Windows bloqueia cliques vindos de programas comuns. Em <b>Ajustes → Reiniciar como administrador</b> o Pulso passa a clicar nele também.</p></details>
+      <details><summary>Precisa instalar alguma coisa?</summary><p>Não. O Pulso usa o .NET Framework 4.8, que já vem no Windows 10 e 11.</p></details>
+      <details><summary>Onde ficam minhas configurações e macros?</summary><p>Na pasta <code>%APPDATA%\Pulso</code> do seu PC. Em <b>Ajustes → Abrir pasta de dados</b> você chega lá direto.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <img src="img/logo.png" alt="" width="72" height="72" style="margin-bottom:18px">
+    <h2>Deixe os cliques com o <span class="grad-text">Pulso</span>.</h2>
+    <a class="btn btn-primary" href="https://github.com/pipocajoga7-prog/pulso/releases/latest/download/Pulso.exe">Baixar grátis para Windows</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Pulso · auto clicker e gravador de macros para Windows</span>
+    <span><a href="privacidade.html">Privacidade</a> · <a href="https://github.com/pipocajoga7-prog/pulso">GitHub</a> · <a href="https://github.com/pipocajoga7-prog/pulso/releases">Versões</a></span>
+  </div>
+</footer>
+</body>
+</html>

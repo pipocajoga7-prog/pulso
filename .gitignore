@@ -1,0 +1,5 @@
+dist/
+build/
+*.pfx
+*.p12
+*.msix
