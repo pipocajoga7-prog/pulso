@@ -3,7 +3,7 @@
 Copie e cole nos campos do Partner Center (Listagem da Store › Português do Brasil).
 
 ## Nome do app
-Pulso
+Pulso Auto Clicker (nome reservado no Partner Center; Store ID 9NHM1L90592K)
 
 ## Categoria
 Utilitários e ferramentas (subcategoria: outros) — alternativa: Produtividade

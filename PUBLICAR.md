@@ -61,16 +61,16 @@ O aviso aparece porque o `.exe` não tem assinatura digital. Caminhos:
 
 **A) Microsoft Store (recomendado, grátis).** Desde setembro de 2025, a conta de desenvolvedor individual é gratuita, e a Store assina o pacote por você. Quem instala pela Store não vê aviso nenhum e ainda recebe atualizações automáticas.
 
-1. Crie a conta em developer.microsoft.com/store/register → "Individual developer". Usa conta Microsoft pessoal, documento e selfie (só você pode fazer).
-2. No Partner Center, crie o app com o nome **Pulso** (reserva o nome).
-3. Em **Identidade do produto**, copie *Package/Identity/Name*, *Publisher* e *PublisherDisplayName*.
-4. Instale o Windows SDK (traz o `makeappx`): `winget install --id Microsoft.WindowsSDK.10.0.26100 --source winget`
-5. Gere o pacote:
+1. ✅ Conta de desenvolvedor criada.
+2. ✅ Nome reservado: **Pulso Auto Clicker** (Store ID `9NHM1L90592K`). A reserva vale 3 meses: envie antes disso.
+3. ✅ Identidade do produto já está no `build-msix.ps1` (`Noton.PulsoAutoClicker`, editor `Noton`).
+4. Gere o pacote (precisa do `makeappx`: Windows SDK ou o pacote NuGet `Microsoft.Windows.SDK.BuildTools`):
    ```powershell
-   powershell -ExecutionPolicy Bypass -File build-msix.ps1 -IdentityName "..." -Publisher "CN=..." -PublisherDisplayName "..."
+   powershell -ExecutionPolicy Bypass -File build-msix.ps1 -MakeAppx "C:\caminho\makeappx.exe"
    ```
-6. Na submissão, envie `dist/Pulso-2.1.0.msix`, cole os textos de `store/descricao-loja.md` e use as imagens `docs/img/promo-*.png` como capturas de tela.
-7. Classificação etária: responda o questionário (sem violência, sem compras, sem conteúdo de usuários) → livre.
+5. Na submissão, envie `dist/PulsoAutoClicker-2.1.0.0.msix`, cole os textos de `store/descricao-loja.md` e use as imagens `docs/img/promo-*.png` como capturas de tela.
+6. Classificação etária: responda o questionário (sem violência, sem compras, sem conteúdo de usuários) → livre.
+7. Depois de aprovado, o app fica em https://apps.microsoft.com/detail/9NHM1L90592K. Aí vale colocar esse link no site e no README.
 
 **B) Certificado de assinatura de código.** Custa caro (algumas centenas de dólares por ano). O serviço barato da Microsoft (Artifact Signing, US$ 9,99/mês) está fechado para pessoas físicas no momento. Se comprar um, use `sign.ps1`.
 
