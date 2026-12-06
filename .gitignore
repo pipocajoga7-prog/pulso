@@ -3,3 +3,4 @@ build/
 *.pfx
 *.p12
 *.msix
+store-upload/
