@@ -70,7 +70,7 @@ O aviso aparece porque o `.exe` não tem assinatura digital. Caminhos:
    ```
 5. Na submissão, envie `dist/PulsoAutoClicker-2.1.0.0.msix`, cole os textos de `store/descricao-loja.md` e use as imagens `docs/img/promo-*.png` como capturas de tela.
 6. Classificação etária: responda o questionário (sem violência, sem compras, sem conteúdo de usuários) → livre.
-7. Depois de aprovado, o app fica em https://apps.microsoft.com/detail/9NHM1L90592K. Aí vale colocar esse link no site e no README.
+7. ✅ Aprovado e publicado em 7/12/2026: https://apps.microsoft.com/detail/9NHM1L90592K (classificação Livre). O selo da Store já está no site e no README.
 
 **B) Certificado de assinatura de código.** Custa caro (algumas centenas de dólares por ano). O serviço barato da Microsoft (Artifact Signing, US$ 9,99/mês) está fechado para pessoas físicas no momento. Se comprar um, use `sign.ps1`.
 

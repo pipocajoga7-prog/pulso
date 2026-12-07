@@ -7,7 +7,10 @@
 Grátis para Windows · gravador de macros · perfis por app · sem instalar</p>
 
 <p align="center">
-  <a href="https://github.com/pipocajoga7-prog/pulso/releases/latest/download/Pulso.exe"><b>⬇ Baixar o Pulso para Windows</b></a>
+  <a href="https://apps.microsoft.com/detail/9NHM1L90592K?mode=direct"><img src="https://get.microsoft.com/images/pt-br%20dark.svg" width="200" alt="Baixe na Microsoft Store"></a>
+</p>
+<p align="center">
+  <a href="https://github.com/pipocajoga7-prog/pulso/releases/latest/download/Pulso.exe">ou baixe o Pulso.exe sem instalar</a>
   &nbsp;·&nbsp;
   <a href="https://pipocajoga7-prog.github.io/pulso/">Site</a>
 </p>
@@ -29,11 +32,11 @@ Grátis para Windows · gravador de macros · perfis por app · sem instalar</p>
 
 ## Como usar
 
-1. Baixe o [`Pulso.exe`](https://github.com/pipocajoga7-prog/pulso/releases/latest/download/Pulso.exe) e abra. Não precisa instalar.
+1. Instale pela [Microsoft Store](https://apps.microsoft.com/detail/9NHM1L90592K) (atualiza sozinho) ou baixe o [`Pulso.exe`](https://github.com/pipocajoga7-prog/pulso/releases/latest/download/Pulso.exe) e abra (não precisa instalar).
 2. Ajuste a velocidade.
 3. Vá para o app ou jogo e aperte **F6**. Aperte de novo para parar.
 
-> **Apareceu "O Windows protegeu o computador"?** É o aviso padrão para programas novos sem assinatura digital. Clique em **Mais informações → Executar assim mesmo**.
+> **Baixou o .exe e apareceu "O Windows protegeu o computador"?** É o aviso padrão para programas baixados sem assinatura digital. Clique em **Mais informações → Executar assim mesmo**, ou instale pela Microsoft Store, onde ele não aparece.
 
 ## Requisitos
 

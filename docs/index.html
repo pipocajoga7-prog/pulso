@@ -48,7 +48,13 @@
   .pill b { color: var(--cyan); font-weight: 600; }
   h1 { font-size: clamp(38px, 5vw, 60px); line-height: 1.08; letter-spacing: -.02em; margin-bottom: 20px; }
   .lead { font-size: 19px; color: #c9c9d8; max-width: 540px; margin-bottom: 30px; }
-  .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; align-items: center; }
+  .store-badge { display: inline-block; transition: transform .15s; }
+  .store-badge:hover { transform: translateY(-1px); }
+  .store-badge img { height: 56px; width: auto; display: block; }
+  .meta a { color: var(--cyan); }
+  .alt-link { display: block; margin-top: 14px; color: var(--sub); font-size: 14px; }
+  .alt-link:hover { color: var(--text); }
   .meta { color: var(--sub); font-size: 14px; }
   .shots { position: relative; height: 560px; }
   .shots img { position: absolute; width: 330px; border-radius: 22px; }
@@ -122,7 +128,7 @@
       <a class="hide-sm" href="#recursos">Recursos</a>
       <a class="hide-sm" href="#macros">Macros</a>
       <a class="hide-sm" href="#duvidas">Dúvidas</a>
-      <a class="btn btn-primary btn-small" href="https://github.com/pipocajoga7-prog/pulso/releases/latest/download/Pulso.exe">Baixar</a>
+      <a class="btn btn-primary btn-small" href="https://apps.microsoft.com/detail/9NHM1L90592K?mode=direct">Baixar</a>
     </div>
   </div>
 </nav>
@@ -130,17 +136,19 @@
 <header class="hero">
   <div class="wrap">
     <div>
-      <span class="pill"><b>Novo</b> Versão 2.1 com gravador de macros</span>
+      <span class="pill"><b>Novo</b> Agora na Microsoft Store</span>
       <h1>O auto clicker que entende <span class="grad-text">o que você está fazendo.</span></h1>
       <p class="lead">Grátis para Windows. Clica só no app que você escolher, grava macros, troca de perfil sozinho e mostra o CPS ao vivo.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="https://github.com/pipocajoga7-prog/pulso/releases/latest/download/Pulso.exe">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
-          Baixar para Windows
+        <a class="store-badge" href="https://apps.microsoft.com/detail/9NHM1L90592K?mode=direct">
+          <img src="https://get.microsoft.com/images/pt-br%20dark.svg" alt="Baixe na Microsoft Store">
         </a>
-        <a class="btn btn-ghost" href="https://github.com/pipocajoga7-prog/pulso">Ver no GitHub</a>
+        <a class="btn btn-ghost" href="https://github.com/pipocajoga7-prog/pulso/releases/latest/download/Pulso.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+          Baixar o .exe
+        </a>
       </div>
-      <p class="meta">Versão 2.1.0 · menos de 1 MB · Windows 10 e 11 · não precisa instalar</p>
+      <p class="meta">Grátis · Versão 2.1.0 · Windows 10 e 11 · <a href="https://github.com/pipocajoga7-prog/pulso">código aberto no GitHub</a></p>
     </div>
     <div class="shots">
       <img class="back" src="img/win-light-running.png" alt="Pulso no tema claro">
@@ -211,10 +219,11 @@
     <h2>Perguntas frequentes</h2>
     <div class="faq">
       <details><summary>O Pulso é grátis?</summary><p>Sim, 100% grátis, sem anúncios e sem coletar seus dados.</p></details>
-      <details><summary>Apareceu “O Windows protegeu o computador”. É vírus?</summary><p>Não. Esse aviso aparece para programas novos que ainda não têm assinatura digital ou muitos downloads. Clique em <b>Mais informações → Executar assim mesmo</b>. O Pulso não instala nada, não acessa a internet e não lê seus arquivos.</p></details>
+      <details><summary>Pela Microsoft Store ou pelo .exe: qual escolher?</summary><p>A <b>Microsoft Store</b> é o jeito mais fácil: instala com um clique, sem aviso do Windows, e atualiza sozinho. O <b>.exe</b> é para quem prefere um arquivo só, sem instalar nada (dá até para levar num pendrive). Os dois são o mesmo app.</p></details>
+      <details><summary>Baixei o .exe e apareceu “O Windows protegeu o computador”. É vírus?</summary><p>Não. Esse aviso aparece para programas baixados da internet que ainda não têm assinatura digital ou muitos downloads. Clique em <b>Mais informações → Executar assim mesmo</b>, ou instale pela Microsoft Store, onde o aviso não aparece. O Pulso não acessa a internet e não lê seus arquivos.</p></details>
       <details><summary>Funciona em jogos?</summary><p>Funciona na maioria dos jogos e apps, porque simula o mouse e o teclado do próprio Windows. Mas cada jogo tem suas regras: alguns proíbem macros ou farm automático. Confira antes de usar e use com responsabilidade.</p></details>
       <details><summary>Não está clicando em um app específico.</summary><p>Se o app foi aberto como administrador, o Windows bloqueia cliques vindos de programas comuns. Em <b>Ajustes → Reiniciar como administrador</b> o Pulso passa a clicar nele também.</p></details>
-      <details><summary>Precisa instalar alguma coisa?</summary><p>Não. O Pulso usa o .NET Framework 4.8, que já vem no Windows 10 e 11.</p></details>
+      <details><summary>Precisa instalar alguma coisa a mais?</summary><p>Não. O Pulso usa o .NET Framework 4.8, que já vem no Windows 10 e 11.</p></details>
       <details><summary>Onde ficam minhas configurações e macros?</summary><p>Na pasta <code>%APPDATA%\Pulso</code> do seu PC. Em <b>Ajustes → Abrir pasta de dados</b> você chega lá direto.</p></details>
     </div>
   </div>
@@ -224,14 +233,17 @@
   <div class="wrap">
     <img src="img/logo.png" alt="" width="72" height="72" style="margin-bottom:18px">
     <h2>Deixe os cliques com o <span class="grad-text">Pulso</span>.</h2>
-    <a class="btn btn-primary" href="https://github.com/pipocajoga7-prog/pulso/releases/latest/download/Pulso.exe">Baixar grátis para Windows</a>
+    <a class="store-badge" href="https://apps.microsoft.com/detail/9NHM1L90592K?mode=direct">
+      <img src="https://get.microsoft.com/images/pt-br%20dark.svg" alt="Baixe na Microsoft Store">
+    </a>
+    <a class="alt-link" href="https://github.com/pipocajoga7-prog/pulso/releases/latest/download/Pulso.exe">ou baixe o .exe sem instalar</a>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <span>Pulso · auto clicker e gravador de macros para Windows</span>
-    <span><a href="privacidade.html">Privacidade</a> · <a href="https://github.com/pipocajoga7-prog/pulso">GitHub</a> · <a href="https://github.com/pipocajoga7-prog/pulso/releases">Versões</a></span>
+    <span><a href="privacidade.html">Privacidade</a> · <a href="https://apps.microsoft.com/detail/9NHM1L90592K">Microsoft Store</a> · <a href="https://github.com/pipocajoga7-prog/pulso">GitHub</a> · <a href="https://github.com/pipocajoga7-prog/pulso/releases">Versões</a></span>
   </div>
 </footer>
 </body>
