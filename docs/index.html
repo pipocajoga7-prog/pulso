@@ -103,6 +103,11 @@
   footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
   footer a:hover { color: var(--text); }
 
+  @media (min-width: 921px) and (max-width: 1180px) {
+    .shots { height: 520px; }
+    .shots img { width: 270px; }
+    .shots .back { right: 120px; }
+  }
   @media (max-width: 920px) {
     .hero .wrap, .split { grid-template-columns: 1fr; }
     .shots { height: 470px; }
